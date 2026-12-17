@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace createProductionRun {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actualOutputTons: {
-      displayName: 'ActualOutputTons';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
-      nullable: true;
-      type: 'double';
+      nullable: false;
+      type: 'string';
     };
-    completedAt: {
-      displayName: 'CompletedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -35,12 +47,6 @@ export namespace createProductionRun {
       nullable: false;
       type: 'boolean';
     };
-    entryId: {
-      displayName: 'EntryId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,41 +59,35 @@ export namespace createProductionRun {
       nullable: false;
       type: 'string';
     };
-    materialType: {
-      displayName: 'MaterialType';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    policyId: {
-      displayName: 'PolicyId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    runId: {
-      displayName: 'RunId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    runName: {
-      displayName: 'RunName';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    startedAt: {
-      displayName: 'StartedAt';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    targetOutputTons: {
-      displayName: 'TargetOutputTons';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -104,34 +104,34 @@ export namespace createProductionRun {
   };
 
   /**
-   * Creates a new production run record with initial material type and target output, gated by the pulp-coord-governor.
+   * Deterministically register a ISCO-8171 concept node from the official codebook.
    */
   export interface Params {
-    readonly actualOutputTons?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entryId?: ActionParam.PrimitiveType<'string'> | null;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly materialType: ActionParam.PrimitiveType<'string'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly policyId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runId: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly runName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly targetOutputTons: ActionParam.PrimitiveType<'double'>;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,71 +141,71 @@ export namespace createProductionRun {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new production run record with initial material type and target output, gated by the pulp-coord-governor.
+     * Deterministically register a ISCO-8171 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: createProductionRun.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<createProductionRun.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new production run record with initial material type and target output, gated by the pulp-coord-governor.
+ * Deterministically register a ISCO-8171 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [actualOutputTons]
- * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} [entryId]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} materialType
- * @param {ActionParam.PrimitiveType<"string">} [policyId]
- * @param {ActionParam.PrimitiveType<"string">} runId
- * @param {ActionParam.PrimitiveType<"string">} runName
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
- * @param {ActionParam.PrimitiveType<"double">} targetOutputTons
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface createProductionRun extends ActionDefinition<createProductionRun.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'createProductionRun';
-    description: 'Creates a new production run record with initial material type and target output, gated by the pulp-coord-governor.';
-    displayName: 'Create Production Run';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-8171 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ProductionRun: {
+      Isco8171ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: createProductionRun.ParamsDefinition;
-    rid: 'ri.action.create-production-run';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'create-production-run';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: createProductionRun.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'createProductionRun';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'create-production-run';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const createProductionRun: createProductionRun = {
-  apiName: 'createProductionRun',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'create-production-run',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

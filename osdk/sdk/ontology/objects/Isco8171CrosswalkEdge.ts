@@ -1,10 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CrewShift } from './CrewShift.js';
-import type { SafetyConcern } from './SafetyConcern.js';
-import type { GovernorPolicy } from './GovernorPolicy.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco8171ConceptNode } from './Isco8171ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,44 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProductionRun {
+export namespace Isco8171CrosswalkEdge {
   export type PropertyKeys =
-    | 'actualOutputTons'
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entryId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'materialType'
-    | 'policyId'
-    | 'runId'
-    | 'runName'
-    | 'startedAt'
-    | 'targetOutputTons'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly crewShifts: CrewShift.ObjectSet;
-    readonly governingPolicy: $SingleLinkAccessor<GovernorPolicy>;
-    readonly recordedRun: $SingleLinkAccessor<AuditLedgerEntry>;
-    readonly safetyConcerns: SafetyConcern.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8171ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActualOutputTons'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actualOutputTons: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'ConceptNodeId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,15 +58,15 @@ export namespace ProductionRun {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntryId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entryId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -89,39 +82,33 @@ export namespace ProductionRun {
     /**
      *   property status: active
      *
-     *   display name: 'MaterialType'
+     *   display name: 'MappingRelation'
      */
-    readonly materialType: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunName'
+     *   display name: 'TargetConceptCode'
      */
-    readonly runName: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TargetOutputTons'
-     */
-    readonly targetOutputTons: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,35 +124,35 @@ export namespace ProductionRun {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProductionRun, ProductionRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8171CrosswalkEdge, Isco8171CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionRun.Props = keyof ProductionRun.Props,
-  > = $Osdk.Instance<ProductionRun, OPTIONS, K>;
+    K extends keyof Isco8171CrosswalkEdge.Props = keyof Isco8171CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8171CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProductionRun.Props = keyof ProductionRun.Props,
+    K extends keyof Isco8171CrosswalkEdge.Props = keyof Isco8171CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProductionRun extends $ObjectTypeDefinition {
+export interface Isco8171CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProductionRun';
-  primaryKeyApiName: 'runId';
+  apiName: 'Isco8171CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProductionRun.ObjectSet;
-    props: ProductionRun.Props;
-    linksType: ProductionRun.Links;
-    strictProps: ProductionRun.StrictProps;
-    requiredProps: 'runId';
-    apiName: 'ProductionRun';
-    description: 'A single pulp-digestion or paper-forming production run tracked by the scheduling coordination service.';
-    displayName: 'Production Run';
+    objectSet: Isco8171CrosswalkEdge.ObjectSet;
+    props: Isco8171CrosswalkEdge.Props;
+    linksType: Isco8171CrosswalkEdge.Links;
+    strictProps: Isco8171CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8171CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8171 concepts to external registries.';
+    displayName: 'ISCO-8171 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -173,33 +160,30 @@ export interface ProductionRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crewShifts: $ObjectMetadata.Link<CrewShift, true>;
-      governingPolicy: $ObjectMetadata.Link<GovernorPolicy, false>;
-      recordedRun: $ObjectMetadata.Link<AuditLedgerEntry, false>;
-      safetyConcerns: $ObjectMetadata.Link<SafetyConcern, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco8171ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActualOutputTons'
+       *   display name: 'CanonicalTargetId'
        */
-      actualOutputTons: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'ConceptNodeId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +193,15 @@ export interface ProductionRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntryId'
+       *   display name: 'EgressPermitted'
        */
-      entryId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,39 +217,33 @@ export interface ProductionRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaterialType'
+       *   display name: 'MappingRelation'
        */
-      materialType: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'OntologyVerificationState'
        */
-      policyId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'RepositoryAnchorId'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunName'
+       *   display name: 'TargetConceptCode'
        */
-      runName: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'TargetSchemeCode'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TargetOutputTons'
-       */
-      targetOutputTons: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -279,21 +257,21 @@ export interface ProductionRun extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProductionRun';
+    rid: 'ri.Isco8171CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'runId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProductionRun = {
+export const Isco8171CrosswalkEdge = {
   type: 'object',
-  apiName: 'ProductionRun',
+  apiName: 'Isco8171CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProductionRun',
+    rid: 'ri.Isco8171CrosswalkEdge',
   },
-} satisfies ProductionRun & { internalDoNotUseMetadata: { rid: string } } as ProductionRun;
+} satisfies Isco8171CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8171CrosswalkEdge;

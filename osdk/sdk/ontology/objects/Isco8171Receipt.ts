@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionRun } from './ProductionRun.js';
-import type { EquipmentSupplyOrder } from './EquipmentSupplyOrder.js';
+import type { Isco8171SchemeEntry } from './Isco8171SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CrewShift {
+export namespace Isco8171Receipt {
   export type PropertyKeys =
-    | 'assignedOperatorCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isConfirmed'
-    | 'runId'
-    | 'shiftDate'
-    | 'shiftEnd'
-    | 'shiftId'
-    | 'shiftStart'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentRun: $SingleLinkAccessor<ProductionRun>;
-    readonly supplyOrders: EquipmentSupplyOrder.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8171SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssignedOperatorCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assignedOperatorCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,39 +70,39 @@ export namespace CrewShift {
     /**
      *   property status: active
      *
-     *   display name: 'IsConfirmed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isConfirmed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'ReceiptId'
      */
-    readonly runId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ShiftDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly shiftDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftEnd'
+     *   display name: 'RootCid'
      */
-    readonly shiftEnd: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly shiftId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShiftStart'
+     *   display name: 'StorageBackend'
      */
-    readonly shiftStart: $PropType['timestamp'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace CrewShift {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CrewShift, CrewShift.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8171Receipt, Isco8171Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrewShift.Props = keyof CrewShift.Props,
-  > = $Osdk.Instance<CrewShift, OPTIONS, K>;
+    K extends keyof Isco8171Receipt.Props = keyof Isco8171Receipt.Props,
+  > = $Osdk.Instance<Isco8171Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CrewShift.Props = keyof CrewShift.Props,
+    K extends keyof Isco8171Receipt.Props = keyof Isco8171Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CrewShift extends $ObjectTypeDefinition {
+export interface Isco8171Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CrewShift';
-  primaryKeyApiName: 'shiftId';
+  apiName: 'Isco8171Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CrewShift.ObjectSet;
-    props: CrewShift.Props;
-    linksType: CrewShift.Links;
-    strictProps: CrewShift.StrictProps;
-    requiredProps: 'shiftId';
-    apiName: 'CrewShift';
-    description: 'A scheduled crew shift assignment for plant operators within a production cycle.';
-    displayName: 'Crew Shift';
+    objectSet: Isco8171Receipt.ObjectSet;
+    props: Isco8171Receipt.Props;
+    linksType: Isco8171Receipt.Links;
+    strictProps: Isco8171Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8171Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8171.';
+    displayName: 'ISCO-8171 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface CrewShift extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentRun: $ObjectMetadata.Link<ProductionRun, false>;
-      supplyOrders: $ObjectMetadata.Link<EquipmentSupplyOrder, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco8171SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'shiftId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssignedOperatorCount'
+       *   display name: 'CanonicalTargetId'
        */
-      assignedOperatorCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +205,39 @@ export interface CrewShift extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsConfirmed'
+       *   display name: 'OntologyVerificationState'
        */
-      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'ReceiptId'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      shiftDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftEnd'
+       *   display name: 'RootCid'
        */
-      shiftEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftId'
+       *   display name: 'SchemeEntryId'
        */
-      shiftId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShiftStart'
+       *   display name: 'StorageBackend'
        */
-      shiftStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface CrewShift extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CrewShift';
+    rid: 'ri.Isco8171Receipt';
     status: 'ACTIVE';
-    titleProperty: 'shiftId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CrewShift = {
+export const Isco8171Receipt = {
   type: 'object',
-  apiName: 'CrewShift',
+  apiName: 'Isco8171Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'shiftId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CrewShift',
+    rid: 'ri.Isco8171Receipt',
   },
-} satisfies CrewShift & { internalDoNotUseMetadata: { rid: string } } as CrewShift;
+} satisfies Isco8171Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8171Receipt;
